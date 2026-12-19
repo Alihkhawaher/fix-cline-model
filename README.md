@@ -10,6 +10,8 @@ Every change can be undone.
 > Not affiliated with or endorsed by the Cline project. It edits the copy of Cline installed on your own PC.
 > Tested with **Cline 4.1.30**, VS Code on **Windows 10/11**.
 
+![The Model tab: models listed from the server, with their context window](docs/screenshots/model.png)
+
 ## What it provides
 
 One window with four tabs. A line at the top shows which Cline is installed, whether it is patched and whether its
@@ -34,6 +36,8 @@ updates are frozen, and a log at the bottom shows what each button did.
 
 ### Cline patch tab: fixes in Cline's code
 
+![The Cline patch tab: patched, frozen, and the switches](docs/screenshots/patch.png)
+
 *Apply patch* edits Cline's `dist/extension.js` and its settings page script. The originals stay beside them as
 `*.fixcline-orig`, and *Undo patch* puts them back.
 
@@ -49,6 +53,8 @@ Always part of the patch:
 | Opening files from the chat | A file in "Cline read 1 file: …" opens when clicked. Cline looked the path up in the wrong workspace folder, and opened images and PDFs as text, which always failed. |
 
 Switches, on by default (*Fixes in the patch*). They take effect from the next request, with no restart:
+
+![The Cline patch tab: switches, compaction settings and the fixes in the patch](docs/screenshots/patch-switches.png)
 
 | Switch | What it fixes |
 |---|---|
@@ -70,6 +76,8 @@ planning done in the model's thinking, and says to read each file once. Cline's 
 `{{CLINE_RULES}}`, …) are filled as Cline fills them. *Preview as sent* shows the exact text Cline will send. *Back
 to Cline's own* removes yours. Needs the patch, and applies from the next new task.
 
+![The System prompt tab with the suggested prompt loaded](docs/screenshots/prompt.png)
+
 ### VS Code tab: debloat
 
 26 options in four groups, plus one for each installed extension's own telemetry switch. All are ticked to start with. Untick any you want to keep, then *Apply*:
@@ -83,6 +91,8 @@ to Cline's own* removes yours. Needs the patch, and applies from the next new ta
 
 Updates to VS Code and its extensions, workspace trust and MCP servers are deliberately left alone. *Undo last
 debloat* restores what the last *Apply* changed.
+
+![The VS Code tab: debloat options, all ticked to start with](docs/screenshots/vscode.png)
 
 ## Requirements
 
@@ -116,6 +126,9 @@ The tests patch the installed Cline in memory and check that every change is mad
 patch on a copy of Cline, and run the patched code in Node.js. That includes Cline's own session engine against a
 fake model server, which checks what reaches the model. Tests that need Node.js or an installed Cline are skipped
 without them.
+
+`python tools/screenshots.py` takes the pictures above again, in a made-up profile (made-up settings and
+models), so nothing from your own PC shows in them.
 
 `docs/cline-internals.md` describes what was found in Cline's code and why each fix is built the way it is.
 
